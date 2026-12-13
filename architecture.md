@@ -26,6 +26,29 @@ Map of all the hexcodes, what they represent, when to use them, and their format
 | .data | 0x02 | 
 | imov | 0x0A | reg, imm16
 | mov | 0x0B | reg, reg
+| iadd | 0x0C | reg, imm16
+| add | 0x0D | reg, reg
+| isub | 0x0E | reg, imm16
+| sub | 0x0F | reg, reg
+| imul | 0x10 | reg, imm16
+| mul | 0x11 | reg, reg
+| idiv | 0x12 | reg, imm16
+| div | 0x13 | reg, reg
+| icmp | 0x14 | reg, imm16
+| cmp | 0x15 | reg, reg
+| ijmp | 0x16 | imm16
+| je | 0x17 | imm16
+| jne | 0x18 | imm16
+| jl | 0x19 | imm16
+| jle | 0x1A | imm16
+| jg | 0x1B | imm16
+| jge | 0x1C | imm16
+| istore | 0x1D | imm16, imm16
+| store | 0x1E | imm16, reg
+| iload | 0x1F | reg, imm16
+| load | 0x20 | reg, reg
+
+
 
 ## Registers
 

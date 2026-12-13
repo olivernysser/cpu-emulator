@@ -16,6 +16,7 @@ typedef struct {
 } cpu_t;
 
 // HELPERS
+// TODO: ADD REGISTER/MEM EDIT FUNCTIONS
 uint16_t little_endian(int hex) {
     return (hex >> 8) | (hex << 8);
 }
@@ -58,18 +59,26 @@ int main() {
         printf("Handling: %02X @ %i\n", opcode, mem_offset);
 
         switch (opcode) {
+            // ONE BYTE
             case 0x00:
             case 0x01:
+            case 0x02:
                 consumex(&mem, buffer, &mem_offset, &i, 1);
                 break;
-            case 0x0A:
-                consumex(&mem, buffer, &mem_offset, &i, 4);
-                break;
+
+            // THREE BYTE
             case 0x0B:
                 consumex(&mem, buffer, &mem_offset, &i, 3);
                 break;
+
+            // FOUR BYTE
+            case 0x0A:
+                consumex(&mem, buffer, &mem_offset, &i, 4);
+                break;
         }
     }
+
+
 
     printf("\n");
     free(buffer);

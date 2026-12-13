@@ -44,7 +44,7 @@ Map of all the hexcodes, what they represent, when to use them, and their format
 | Width | Usage
 | :--- | :---
 | 0x0000-0xFF1F | Firmware/OS
-| 0x2000-0xFFBF | Program Memory (.text/.data)
-| 0xC000-0xFFDF | Heap
-| 0xE000-0xFFEF | Stack
-| 0xF000-0xFFFF | Reserved
+| 0x0020-0xFFBF | Program Memory (.text/.data)
+| 0x00C0-0xFFDF | Heap
+| 0x00E0-0xFFEF | Stack
+| 0x00F0-0xFFFF | Reserved

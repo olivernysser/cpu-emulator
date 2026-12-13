@@ -10,13 +10,24 @@ typedef struct {
     uint8_t memory[MEM_SIZE];
 } cpu_t;
 
-void load() {
-    
-}
 
 int main() {
-    printf("Hello, World!\n");
     cpu_t cpu;
-    
+
+    FILE *file = fopen("assembler/program.bin", "rb");
+
+    if (file == NULL) {
+        perror("Failed to open file");
+        return 1;
+    }
+
+    size_t count = fread(cpu.memory, sizeof(uint8_t), sizeof(cpu.memory), file);
+
+    for (size_t i = 0; i < count; i++) {
+        printf("%02X\n", cpu.memory[i]);
+    }
+
+    fclose(file);
+
     return 0;
 }

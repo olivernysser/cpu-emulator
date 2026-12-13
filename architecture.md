@@ -20,7 +20,7 @@ Map of all the hexcodes, what they represent, when to use them, and their format
 | Representation | Hexcode | Format |
 | :--- | :---- | :---- |
 | halt | 0x00 |
-| .text | 0x01 |
+| .program | 0x01 |
 | .data | 0x02 | 
 | imov | 0x0A | reg, imm
 | mov | 0x0B | reg, reg
@@ -28,7 +28,7 @@ Map of all the hexcodes, what they represent, when to use them, and their format
 ## Registers
 
 | Representation | Hexcode
-| :--- | :---- |
+| :--- | :---- 
 | r1 | 0x01
 | r2 | 0x02
 | r3 | 0x03
@@ -39,3 +39,12 @@ Map of all the hexcodes, what they represent, when to use them, and their format
 | r8 | 0x08
 | pc | 0x09
 | sp | 0x0A
+
+# Memory Map
+| Width | Usage
+| :--- | :---
+| 0x0000-0xFF1F | Firmware/OS
+| 0x2000-0xFFBF | Program Memory (.text/.data)
+| 0xC000-0xFFDF | Heap
+| 0xE000-0xFFEF | Stack
+| 0xF000-0xFFFF | Reserved

@@ -1,1 +1,3 @@
-in.txt
+assembler/in.asm
+assembler/program.bin
+emulator

@@ -14,7 +14,7 @@ Section 2: .data`
 **.data** holds all constants. This gets loaded into ____
 
 # ISA
-Map of all the hexcodes, what they represent, when to use them, and their format.
+Map of all the hexcodes, what they represent, when to use them, and their format
 
 ## Instructions
 | Representation | Hexcode | Format |

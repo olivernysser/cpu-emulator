@@ -6,7 +6,7 @@ def main():
     global showlogs
 
     if len(args) == 1:
-        print("Assembler - v1.0")
+        print("Assembler - v1.1")
 
     if "--help" in args:
         help()
@@ -50,7 +50,7 @@ HEX_MAP = {
     "halt": 0x00,
     "imov": 0x0A,
     "mov": 0x0B,
-    "ijmp": 0x0C,
+    "ijmp": 0x16,
 
     # Registers
     "r1": 0x01,
@@ -67,7 +67,10 @@ pattern = r'"[^"]*"|\.[a-zA-Z_][a-zA-Z0-9_]*|0[xX][0-9a-fA-F]+|-?\d+|[a-zA-Z_][a
 
 def tokenize(path):
     with open(path, "r") as f:
-        return re.findall(pattern, f.read())
+        source = f.read()
+
+    source = re.sub(r';;.*', '', source)
+    return re.findall(pattern, source)
 
 def compile(tokens: list[str], output):
     tokencnt = len(tokens)
@@ -75,6 +78,7 @@ def compile(tokens: list[str], output):
     # Round 1
     currentAddress = 0;
     index = 0
+    base = 8192
 
     labels = {}
 
@@ -82,6 +86,10 @@ def compile(tokens: list[str], output):
         token = tokens[index]
         next_token = tokens[index + 1] if index + 1 < len(tokens) else None
 
+        if next_token == ":":
+            labels[token] = base + currentAddress
+            index += 2
+            continue
         if token in HEX_MAP:
             currentAddress += 1
             index += 1
@@ -90,20 +98,14 @@ def compile(tokens: list[str], output):
             currentAddress += 2
             index += 1
             continue
+
         if token == ",":
             index +=1
             continue
-
         if next_token != ":":
             currentAddress+=2
             index+=1
             continue
-
-        if next_token == ":":
-            labels[token] = currentAddress
-            index += 2
-            continue
-
         index+=1
 
     if showlogs == True:
@@ -130,7 +132,6 @@ def compile(tokens: list[str], output):
             if token in labels and next_token == ":":
                 index+=1
                 continue
-
 
             if token in HEX_MAP:
                 byte_data = HEX_MAP[token].to_bytes(1, "little")

@@ -1,6 +1,5 @@
 import sys
 import re
-import struct
 
 def main():
     args = sys.argv

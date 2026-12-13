@@ -10,8 +10,10 @@ The CPU doesn't load it on its own, it needs a loader to properly organize memor
 `Section 1: .program
 Section 2: .data`
 
-**.program** holds all program instructions for the CPU to run. This gets loaded into ____  
-**.data** holds all constants. This gets loaded into ____
+**.program** holds all program instructions for the CPU to run. This gets loaded into `0x0020`  
+**.data** holds all constants. This gets loaded directly after `.program`
+
+If a program exceeds the available program memory, the overloaded instructions will be ignored with no errors.
 
 # ISA
 Map of all the hexcodes, what they represent, when to use them, and their format
@@ -22,7 +24,7 @@ Map of all the hexcodes, what they represent, when to use them, and their format
 | halt | 0x00 |
 | .program | 0x01 |
 | .data | 0x02 | 
-| imov | 0x0A | reg, imm
+| imov | 0x0A | reg, imm16
 | mov | 0x0B | reg, reg
 
 ## Registers

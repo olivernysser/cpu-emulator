@@ -29,7 +29,6 @@ def main():
 
         read(path)
 
-
 def help():
     print("Flags:")
     print("--help | list arguments/flags")

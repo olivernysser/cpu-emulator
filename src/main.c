@@ -1,6 +1,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #define MEM_SIZE 65536
 
@@ -14,58 +15,59 @@ typedef struct {
     uint16_t sp;
 } cpu_t;
 
+// HELPERS
 uint16_t little_endian(int hex) {
     return (hex >> 8) | (hex << 8);
 }
 
+void consumex(memory_t *mem, const char *buf, int *mem_offset, size_t *index, size_t count) {
+    memcpy(&mem->memory[*mem_offset], &buf[*index], count);
+
+    *mem_offset += count;
+    *index += count - 1;
+}
+
 int main() {
     FILE* file = fopen("assembler/program.bin", "rb");
+    if (file == NULL) {
+        perror("file death");
+        return 1;
+    }
 
     fseek(file, 0, SEEK_END);
     long file_size = ftell(file);
     rewind(file);
 
-    char* buffer = malloc(file_size+1);
-
+    char* buffer = malloc(file_size + 1);
     if (buffer == NULL) {
-        printf("malloc death");
+        printf("malloc death\n");
+        fclose(file);
         return 1;
     }
 
     size_t bytes_read = fread(buffer, 1, file_size, file);
 
-    //int value = little_endian(0x0200);
+    // LOADER
+    int base = little_endian(0x0020);
+    int mem_offset = base;
+    printf("Program base: %i\n", base);
+    memory_t mem = {0};
 
-    //printf("Decimal: %u\n", value);
-    //printf("Hex: 0x%X\n", value);
+    for (size_t i = 0; i < bytes_read; i++) {
+        uint8_t opcode = (uint8_t)buffer[i];
+        printf("Handling: %02X @ %i\n", opcode, mem_offset);
 
-    int data = 0;
-    memory_t mem;
-
-    int base = 0x0020;
-
-    for (size_t i = 0; i <= bytes_read-1; i++) { // which byte to read of the image file
-        printf("Handling: %02X\n", buffer[i]);
-        int mem_offset = 0; // place to put the next byte
-
-        switch (buffer[i]) {
+        switch (opcode) {
             case 0x00:
-                mem.memory[mem_offset] = (uint8_t)0x00;
-                mem_offset += 1;
-                break;
             case 0x01:
+                consumex(&mem, buffer, &mem_offset, &i, 1);
                 break;
             case 0x0A:
-                mem.memory[mem_offset] = (uint8_t)0x0A;
-                mem.memory[mem_offset+1] = (uint8_t)buffer[i+1];
-                mem.memory[mem_offset+2] = (uint8_t)buffer[i+2];
-                mem.memory[mem_offset+3] = (uint8_t)buffer[i+3];
-
-                i+=3;
-                mem_offset += 4;
+                consumex(&mem, buffer, &mem_offset, &i, 4);
                 break;
             case 0x0B:
-                mem.memory[mem_offset] = (uint8_t)0x0B;
+                consumex(&mem, buffer, &mem_offset, &i, 3);
+                break;
         }
     }
 

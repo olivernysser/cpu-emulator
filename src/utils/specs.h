@@ -7,11 +7,11 @@
 #define MEM_SIZE 65536 // 65535 bytes (64KB)
 
 // these need to be put in little endian on use
-#define FIRM_BASE 0x0000
-#define PROG_BASE 0x0020
-#define HEAP_BASE 0x00C0
-#define STACK_BASE 0x00E0
-#define RESERVED_BASE 0x00F0
+#define FIRM_BASE 0
+#define PROG_BASE 8192
+#define HEAP_BASE 49152
+#define STACK_BASE 57344
+#define RESERVED_BASE 61440
 
 typedef struct {
     uint8_t memory[MEM_SIZE];

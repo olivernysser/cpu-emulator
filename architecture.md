@@ -54,16 +54,16 @@ Map of all the hexcodes, what they represent, when to use them, and their format
 
 | Representation | Hexcode
 | :--- | :---- 
-| r1 | 0x01
-| r2 | 0x02
-| r3 | 0x03
-| r4 | 0x04
-| r5 | 0x05
-| r6 | 0x06
-| r7 | 0x07
-| r8 | 0x08
-| pc | 0x09
-| sp | 0x0A
+| r1 | 0x00
+| r2 | 0x01
+| r3 | 0x02
+| r4 | 0x03
+| r5 | 0x04
+| r6 | 0x05
+| r7 | 0x06
+| r8 | 0x07
+| pc | 0x08
+| sp | 0x09
 
 # Memory Map
 | Width | Usage

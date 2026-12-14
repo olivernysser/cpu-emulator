@@ -5,7 +5,6 @@
 
 #include "loader.h"
 #include "../utils/specs.h"
-#include "../utils/bits.h"
 
 void consumex(memory_t *mem, const char *buf, int *mem_offset, size_t *index, size_t count) {
     memcpy(&mem->memory[*mem_offset], &buf[*index], count);

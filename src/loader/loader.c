@@ -15,7 +15,7 @@ void consumex(memory_t *mem, const char *buf, int *mem_offset, size_t *index, si
 }
 
 void load(memory_t* mem) {
-    FILE* file = fopen("assembler/program.bin", "rb"); // TODO: put the file as an arg
+    FILE* file = fopen("src/assembler/program.bin", "rb"); // TODO: put the file as an arg
     if (file == NULL) {
         perror("file death");
         return;

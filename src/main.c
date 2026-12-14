@@ -7,7 +7,7 @@
 #include "loader/loader.h"
 
 // HELPERS
-// TODO: ADD REGISTER EDIT FUNCTIONS
+// TODO: ADD REGISTER EDIT/READ FUNCTION, MOVE IMPL FUNCS TO impl/instructions.c
 
 typedef void (* InstructionHandler)(cpu_t* cpu, memory_t* mem); // void foo_instruction(cpu_t *cpu);
 

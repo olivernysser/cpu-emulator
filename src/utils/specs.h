@@ -4,9 +4,10 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+// TODO: ADD FLAGS Z/N/V FOR CONDITIONALS
+
 #define MEM_SIZE 65536 // 65535 bytes (64KB)
 
-// these need to be put in little endian on use
 #define FIRM_BASE 0
 #define PROG_BASE 8192
 #define HEAP_BASE 49152

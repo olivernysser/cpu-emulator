@@ -1,1 +1,0 @@
-clear && python assembler/main.py --build assembler/in.asm assembler/program.bin && gcc src/main.c -o out/emulator && ./out/emulator
